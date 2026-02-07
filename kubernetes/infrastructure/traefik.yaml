@@ -15,7 +15,8 @@ spec:
           type: ClusterIP
         ports:
           web:
-            redirectTo: websecure
+            redirectTo:
+              port: websecure
             expose: true
             exposedPort: 80
             hostPort: 80
