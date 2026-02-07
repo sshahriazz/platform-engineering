@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://traefik.github.io/charts
+    chart: traefik
+    targetRevision: 26.1.0
+    helm:
+      values: |
+        service:
+          type: ClusterIP
+        ports:
+          web:
+            redirectTo: websecure
+            expose: true
+            exposedPort: 80
+            hostPort: 80
+          websecure:
+            expose: true
+            exposedPort: 443
+            hostPort: 443
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
